@@ -2,7 +2,7 @@ export interface Todo {
   id: number
   title: string
   priority: number
-  completed: 0 | 1
+  completed: 0 | 1 | boolean
 }
 
 export async function getTodos(): Promise<Todo[]> {

@@ -4,8 +4,9 @@ export function getTodos() {
   return db('todos').select('*').orderBy('id')
 }
 
-export function createTodo(title: string) {
-  return db('todos').insert({ title })
+export async function createTodo(title: string): Promise<number> {
+  const [todo] = await db('todos').insert({ title }).returning('id')
+  return todo.id
 }
 
 export function updateTodoCompleted(id: number, completed: boolean) {

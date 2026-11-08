@@ -43,16 +43,13 @@ function App() {
 
         <ul className="todo-list">
           {todos.map((todo) => (
-            <li
-              key={todo.id}
-              className={todo.completed === 1 ? 'completed' : ''}
-            >
+            <li key={todo.id} className={todo.completed ? 'completed' : ''}>
               <div className="view">
                 <input
                   className="toggle"
                   id={`todo-${todo.id}`}
                   type="checkbox"
-                  checked={todo.completed === 1}
+                  checked={Boolean(todo.completed)}
                   disabled={updateCompleted.isPending}
                   onChange={(event) =>
                     updateCompleted.mutate({

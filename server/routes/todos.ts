@@ -26,7 +26,7 @@ router.post('/', async (req, res, next) => {
   }
 
   try {
-    const [id] = await createTodo(title.trim())
+    const id = await createTodo(title.trim())
     res.status(201).json({ id })
   } catch (error) {
     next(error)

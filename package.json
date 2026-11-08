@@ -68,6 +68,7 @@
   "dependencies": {
     "express": "^4.22.1",
     "knex": "^2.5.1",
+    "pg": "^8.23.1",
     "sqlite3": "^5.1.7"
   },
   "overrides": {

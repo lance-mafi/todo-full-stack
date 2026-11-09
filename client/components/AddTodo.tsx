@@ -34,6 +34,9 @@ export default function AddTodo() {
         onChange={(event) => setTitle(event.target.value)}
         readOnly={addTodo.isPending}
       />
+      <button type="submit" className="add-todo-button">
+        Add todo
+      </button>
       {addTodo.isError && (
         <p role="alert">Could not add the todo. Try again.</p>
       )}

@@ -1,86 +1,90 @@
-# TODO App
+# Todo Full Stack
 
-For this challenge, we will build a todo app (which is a common way to practice a new technology), using the full stack! From the database to the server, the API client, React and React Query, this app will ask you to use everything you've learned.
+A full stack task management application completed as an individual assessment at Dev Academy Aotearoa.
 
-## Setup
+The project connects a React frontend to an Express API and a database, with TanStack Query managing task fetching and mutations.
 
-### 0. Cloning and installation
+## Features
 
-- [ ] Clone this repo, navigate to it, install packages, and start the server with `npm run dev`
-  <details style="padding-left: 2em">
-    <summary>Tip</summary>
+- View, add, update and delete tasks.
+- Form accessibility improvements completed for the WD03 Forms assessment.
+- SQLite for local development.
+- PostgreSQL support in the production database configuration.
 
-  You may also want to start a new branch
+## Technologies
 
-  ```sh
-  cd todo-full-stack
-  npm i
-  git checkout -b <branchname>
-  npm run dev
-  ```
+- **Frontend:** React, TypeScript and TanStack Query.
+- **Backend:** Node.js and Express.
+- **Database:** Knex, SQLite and PostgreSQL.
+- **Development tools:** Vite, tsx and esbuild.
+- **Testing tools:** Vitest and React Testing Library.
 
-  </details>
+## Getting Started
 
-- [ ] See the designs [here](http://localhost:5173/designs/index.html)
+You will need Node.js and npm installed.
 
-<details>
-  <summary>More about using <code>npm</code> vs <code>npx</code></summary>
+Clone the repository and install dependencies:
 
-- When running knex, run `npm run knex <command>`, e.g. `npm run knex migrate:latest` rather than using `npx`
-</details>
+```bash
+git clone https://github.com/lance-mafi/todo-full-stack.git
+cd todo-full-stack
+npm install
+```
 
----
+Create the local database tables:
 
-## Requirements
+```bash
+npm run knex -- migrate:latest
+```
 
-Here's a list of steps in case they are useful. You can build in any order you like though ;)
+Populate the database with starter data:
 
-## Back end (Server-side)
+```bash
+npm run knex -- seed:run
+```
 
-### 1. Building the database
+Start the frontend and backend development servers:
 
-- [ ] Design a database to store a list of tasks, e.g. task details, priority, completed yes/no
-- [ ] Build the migrations and seed data
+```bash
+npm run dev
+```
 
-### 2. Building the API
+Open the frontend URL printed by Vite in the terminal.
 
-- [ ] Build an API (back end route) to get the information from your database (list, add, update and delete)
-- [ ] Test your API with Postman
+Local development uses a SQLite database at `server/db/dev.sqlite3`.
 
-## Front end (Client-side)
+## Available Commands
 
-### 3. Setting the stage
+| Command                          | Purpose                                            |
+| -------------------------------- | -------------------------------------------------- |
+| `npm run dev`                    | Start the frontend and backend development servers |
+| `npm run build`                  | Build the client and server for production         |
+| `npm start`                      | Run the built production server                    |
+| `npm test`                       | Start Vitest                                       |
+| `npm run lint`                   | Check the code with ESLint                         |
+| `npm run knex -- migrate:latest` | Apply database migrations                          |
+| `npm run knex -- seed:run`       | Populate the database using seed files             |
 
-- [ ] Build a React component with static html
-- [ ] Follow the [design](./public/designs/index.html) template for classNames and html element layout
+## How It Works
 
-### 4. Building the API client
+Task data flows from the database through Knex and Express API routes to the frontend API client. TanStack Query manages fetching and mutations, and React displays the tasks and forms.
 
-- [ ] Build API client in the front end
+User actions travel back through the API to update the database.
 
-### 5. Querying Data 
+## My Contributions
 
-- [ ] Write a query with the `useQuery` hook to fetch the task data from the API
-- [ ] Mutate data with the `useMutation` hook to create, update, and delete task data via the API 
+I completed this project individually using a Dev Academy starter template.
 
----
+My work included completing the full stack task application, adding PostgreSQL support for Render deployment, and improving form accessibility for the WD03 assessment.
 
-## Stretch
+## What I Learned
 
-<details>
-  <summary>More about stretch challenges</summary>
+This project helped me practise connecting the database, server, API client and React components into a complete application.
 
-- Forms can be tough to build accessibly. First ensure all parts of your form can be reached and used with keyboard-only navigation. Then test your form page with the WAVE browser extension, and fix any accessibility issues it detects
+It also gave me experience managing data changes with TanStack Query and reviewing form accessibility.
 
-</details>
+## Credits
 
----
+Application implementation by Lance Mafi.
 
-## Submitting this Challenge for Marking
-
-This challenge can be used for the following trello assessments:
- 
-- **WD03 - Forms**
-- **WD04 - Fullstack** (**Note** - you will need to deploy this challenge to Render to pass this trello assessment.)
-
-[Provide feedback on this repo](https://docs.google.com/forms/d/e/1FAIpQLSfw4FGdWkLwMLlUaNQ8FtP2CTJdGDUv6Xoxrh19zIrJSkvT4Q/viewform?usp=pp_url&entry.1958421517=todo-full-stack)
+Starter template and assessment brief provided by Dev Academy Aotearoa. The original instructions are preserved in [CHALLENGE.md](./CHALLENGE.md).
